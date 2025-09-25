@@ -48,6 +48,84 @@ Of course, `settings.yml` contains configurable actions to perform when the pack
           pitch: 1.0
 ```
 
+## How to Disable or Change the Default Menu Banner/Logo
+
+### Change the Default Banner or Logo (e.g., in the Escape Menu)
+
+To change the default banner or logo, replace the existing textures with your own:
+
+- **Logo:**  
+  Replace the file at:  
+  ```
+  oraxen/pack/textures/required/logo.png
+  ```  
+  with your custom `logo.png`.
+
+- **Banner:**  
+  Replace the file at:  
+  ```
+  oraxen/pack/textures/required/ui/menu_banner.png
+  ```  
+  with your custom banner image.
+
+**Important:** Keep the same image dimensions (height, width, etc.) to avoid issues with alignment or ascent values.
+
+---
+
+### Remove the Default Banner or Logo
+
+Removing the glyphs will delete them from your Oraxen project. The textures themselves will remain and be regenerated if needed.
+
+1. Open:  
+   ```
+   oraxen/pack/glyphs/interface.yml
+   ```
+2. Remove the following entries:  
+   ```yml
+   logo:
+     texture: required/logo
+     ascent: 20
+     height: 36
+     char: ꐙ
+
+   menu_banner:
+     texture: required/ui/menu_banner
+     ascent: -10
+     height: 236
+     char: ꐚ
+   ```
+
+After this, the glyphs will be removed.  
+Ensure these glyphs are not referenced in other files. By default, they are usually only used in the escape menu. For that, follow the next section.
+
+---
+
+### Remove the Banner/Logo from the Escape Menu
+
+This step removes the glyphs from the escape menu text. Do this after deleting the glyphs to avoid leftover Unicode characters.
+
+1. Open:  
+   ```
+   oraxen/pack/lang/global.yml
+   ```
+2. By default, it looks like this:  
+   ```yml
+   {
+     "DO_NOT_ALTER_THIS_LINE":
+      "This file is for editing all languages at once. To edit a specific language, use the corresponding file in the 'languages' folder.",
+
+     "menu.game": "<glyph:logo>",
+     "menu.disconnect": "<shift:-256><gray>See you soon!<shift:-142><glyph:menu_banner><shift:-327>"
+   }
+   ```
+3. Remove:  
+   - `<glyph:logo>` to remove the logo  
+   - `<glyph:menu_banner>` to remove the banner  
+   Also remove related `<shift:...>` values when removing the banner.
+
+Repeat the same changes in `en_us.yml` or any other language files you use.
+
+
 ## Does Oraxen Replace Any Vanilla Items?
 
 The goal of Oraxen is to add things to the game without losing features, so the short answer is no. However, Minecraft has some limitations (you can't really add new blocks or armors for example) so we had to make a choice (a choice that can be undone by disabling the related mechanics):\
