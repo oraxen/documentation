@@ -324,6 +324,21 @@ Mechanics:
     amount: 2 # the amount of 1/2 hearts that you'll steal to your opponents
 ```
 
+
+### Bleeding
+
+Makes players take damage after a hit with configurable chance, duration, tick interval and damage per tick.
+
+### Per item configuration
+
+```yaml
+bleeding:
+  chance: 0.3 # 30% chance to apply bleeding on hit
+  duration: 100 # bleeding lasts for 100 ticks (5 seconds)
+  damage_per_tick: 0.5 # deals 0.5 damage (1/4 heart) per tick
+  tick_interval: 20 # damage is applied every 20 ticks (1 second)
+```
+
 ### EnergyBlast
 
 EnergyBlast is a very cool mechanic that creates a cone of particles to attack entities.
